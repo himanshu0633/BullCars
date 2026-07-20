@@ -1,0 +1,48 @@
+{
+  "buildFiles": [
+    "/Users/himanshu/Desktop/bull cars/mobile/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/CMakeLists.txt",
+    "/Users/himanshu/Desktop/bull cars/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/himanshu/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/himanshu/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "armeabi-v7a",
+      "artifactName": "appmodules",
+      "output": "/Users/himanshu/Desktop/bull cars/mobile/android/app/build/intermediates/cxx/Debug/6r6531m3/obj/armeabi-v7a/libappmodules.so",
+      "runtimeFiles": [
+        "/Users/himanshu/.gradle/caches/8.10.2/transforms/ecaf85af74491e145fd7c1a1474ff70a/transformed/fbjni-0.6.0/prefab/modules/fbjni/libs/android.armeabi-v7a/libfbjni.so",
+        "/Users/himanshu/.gradle/caches/8.10.2/transforms/5bfdf811371c923347fe339a9da5996d/transformed/react-android-0.76.9-debug/prefab/modules/jsi/libs/android.armeabi-v7a/libjsi.so",
+        "/Users/himanshu/.gradle/caches/8.10.2/transforms/5bfdf811371c923347fe339a9da5996d/transformed/react-android-0.76.9-debug/prefab/modules/reactnative/libs/android.armeabi-v7a/libreactnative.so"
+      ]
+    },
+    "react_codegen_rnasyncstorage::@1596841e19ec5b9eeffe": {
+      "toolchain": "toolchain",
+      "abi": "armeabi-v7a",
+      "artifactName": "react_codegen_rnasyncstorage"
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/Users/himanshu/Library/Android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/Users/himanshu/Library/Android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

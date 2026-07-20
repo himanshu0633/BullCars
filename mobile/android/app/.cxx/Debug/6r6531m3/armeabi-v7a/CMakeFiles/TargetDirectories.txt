@@ -1,0 +1,6 @@
+/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a/CMakeFiles/appmodules.dir
+/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a/CMakeFiles/rebuild_cache.dir
+/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a/rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir
+/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a/rnasyncstorage_autolinked_build/CMakeFiles/edit_cache.dir
+/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/armeabi-v7a/rnasyncstorage_autolinked_build/CMakeFiles/rebuild_cache.dir

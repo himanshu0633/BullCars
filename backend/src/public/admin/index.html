@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bull Cars | Final Web Admin Dashboard</title>
+  <style>
+    :root {
+      --color-primary: #EB3434; /* Bull Red */
+      --color-secondary: #720809; /* Dark Red */
+      --color-accent: #C70000; /* Accent Red */
+      --color-dark: #161513; /* Charcoal Black */
+      --color-gray: #A2A2A2; /* Metallic Gray */
+      --color-light: #F7F7F7; /* Off-White */
+      --color-bg-dark: #0f0e0d;
+      --color-panel: #1e1d1b;
+      --color-line: #302f2d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Oswald', 'Roboto', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background-color: var(--color-bg-dark);
+      color: var(--color-light);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Auth Screen */
+    #auth-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(135deg, var(--color-dark) 0%, #050505 100%);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .auth-card {
+      background: var(--color-panel);
+      border: 1px solid var(--color-line);
+      border-radius: 12px;
+      padding: 40px;
+      width: 400px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .auth-logo {
+      color: var(--color-primary);
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .auth-logo span {
+      color: var(--color-gray);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--color-gray);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--color-dark);
+      border: 1px solid var(--color-line);
+      border-radius: 6px;
+      padding: 12px;
+      color: var(--color-light);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--color-primary);
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--color-accent);
+    }
+
+    /* Layout */
+    .sidebar {
+      width: 280px;
+      background-color: var(--color-dark);
+      border-right: 1px solid var(--color-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--color-line);
+      text-align: center;
+    }
+
+    .sidebar-menu {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 24px;
+      color: var(--color-gray);
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-left: 4px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .menu-item:hover, .menu-item.active {
+      color: white;
+      background-color: var(--color-panel);
+      border-left-color: var(--color-primary);
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      height: 70px;
+      background-color: var(--color-panel);
+      border-bottom: 1px solid var(--color-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 32px;
+    }
+
+    .top-bar-title {
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .content-body {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    /* Dashboard Widgets */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--color-panel);
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--color-primary);
+    }
+
+    .stat-label {
+      color: var(--color-gray);
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    /* Tables */
+    .table-container {
+      background: var(--color-panel);
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .data-table th, .data-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .data-table th {
+      background-color: var(--color-dark);
+      color: var(--color-gray);
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .data-table tr:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .status-active { background: rgba(76, 175, 80, 0.15); color: #4CAF50; }
+    .status-pending { background: rgba(255, 152, 0, 0.15); color: #FF9800; }
+    .status-blocked { background: rgba(244, 67, 54, 0.15); color: #F44336; }
+    .status-verified { background: rgba(33, 150, 243, 0.15); color: #2196F3; }
+
+    /* Modals & Dialogs */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: all 0.3s;
+    }
+
+    .modal.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: var(--color-panel);
+      border: 1px solid var(--color-line);
+      border-radius: 12px;
+      width: 600px;
+      max-width: 90%;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-header {
+      font-size: 22px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--color-line);
+      padding-bottom: 12px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      cursor: pointer;
+      color: var(--color-gray);
+      font-size: 20px;
+    }
+
+    /* Forms */
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    /* Actions buttons inline */
+    .action-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--color-line);
+      border-radius: 4px;
+      background: var(--color-dark);
+      color: var(--color-light);
+      cursor: pointer;
+      font-size: 14px;
+      margin-right: 8px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    /* Recommendation Cards */
+    .rec-card {
+      background: var(--color-panel);
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .rec-card-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .rec-card-desc {
+      color: var(--color-light);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .rec-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .rec-btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: var(--color-dark);
+      color: white;
+      border: 1px solid var(--color-line);
+      transition: background 0.2s;
+    }
+
+    .rec-btn:hover {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Auth Screen -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">BULL<span>CARS</span></div>
+      <div class="form-group">
+        <label for="admin-email">Email</label>
+        <input type="email" id="admin-email" class="form-input" value="admin@bullcars.in">
+      </div>
+      <div class="form-group">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" class="form-input" value="Admin@12345">
+      </div>
+      <button class="btn" onclick="handleLogin()">Login to Console</button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="auth-logo" style="margin-bottom: 0;">BULL<span>CARS</span></div>
+      <span style="font-size: 12px; color: var(--color-gray); letter-spacing: 2px;">ADMIN SYSTEM</span>
+    </div>
+    <div class="sidebar-menu">
+      <div class="menu-item active" onclick="switchTab('dashboard')">Dashboard Stats</div>
+      <div class="menu-item" onclick="switchTab('customers')">Customer CRM</div>
+      <div class="menu-item" onclick="switchTab('vehicles')">Vehicle Master</div>
+      <div class="menu-item" onclick="switchTab('bookings')">Booking Master</div>
+      <div class="menu-item" onclick="switchTab('verification')">Verification Center</div>
+      <div class="menu-item" onclick="switchTab('campaigns')">Campaigns & Plans</div>
+      <div class="menu-item" onclick="switchTab('recommendations')">Recommendation Engine</div>
+      <div class="menu-item" onclick="switchTab('overrides')">Manual Overrides</div>
+      <div class="menu-item" onclick="switchTab('health')">System Health</div>
+      <div class="menu-item" onclick="switchTab('audits')">Audit Logs</div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="main-content">
+    <div class="top-bar">
+      <div class="top-bar-title" id="bar-title">Dashboard Stats</div>
+      <button class="action-btn" onclick="handleLogout()" style="background-color: var(--color-secondary);">Logout</button>
+    </div>
+    <div class="content-body" id="tab-content">
+      <!-- Content loaded dynamically here -->
+    </div>
+  </div>
+
+  <!-- Dynamic Modal -->
+  <div class="modal" id="action-modal">
+    <div class="modal-content">
+      <div class="modal-close" onclick="closeModal()">✕</div>
+      <div class="modal-header" id="modal-title">Action Form</div>
+      <div id="modal-body">
+        <!-- Render form dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '/api/v1';
+    let activeTab = 'dashboard';
+
+    // Check token on startup
+    window.onload = () => {
+      const token = localStorage.getItem('adminToken');
+      if (token) {
+        document.getElementById('auth-screen').style.display = 'none';
+        loadTabContent();
+      }
+    };
+
+    async function handleLogin() {
+      const email = document.getElementById('admin-email').value;
+      const password = document.getElementById('admin-password').value;
+
+      try {
+        const response = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const res = await response.json();
+        if (res.success) {
+          localStorage.setItem('adminToken', res.data.accessToken);
+          document.getElementById('auth-screen').style.display = 'none';
+          loadTabContent();
+        } else {
+          alert(res.message || 'Login failed');
+        }
+      } catch (err) {
+        alert('Network/API Error: ' + err.message);
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('adminToken');
+      document.getElementById('auth-screen').style.display = 'flex';
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+      const activeEl = Array.from(document.querySelectorAll('.menu-item')).find(el => el.textContent.toLowerCase().includes(tabName.replace('_', ' ').split(' ')[0]));
+      if (activeEl) activeEl.classList.add('active');
+
+      document.getElementById('bar-title').textContent = tabName.replace('_', ' ') + ' Panel';
+      loadTabContent();
+    }
+
+    async function fetchAdmin(path, options = {}) {
+      const token = localStorage.getItem('adminToken');
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+          ...(options.headers || {})
+        }
+      });
+      const data = await response.json();
+      if (response.status === 401 || response.status === 403) {
+        handleLogout();
+        throw new Error('Unauthorized');
+      }
+      return data;
+    }
+
+    // Modal helpers
+    function openModal(title, bodyHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('action-modal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('action-modal').classList.remove('show');
+    }
+
+    // Load active tab content
+    async function loadTabContent() {
+      const container = document.getElementById('tab-content');
+      container.innerHTML = '<h2>Loading data...</h2>';
+
+      try {
+        if (activeTab === 'dashboard') {
+          const stats = await fetchAdmin('/admin-dashboard/stats');
+          const data = stats.data;
+          container.innerHTML = `
+            <div class="card-grid">
+              <div class="stat-card">
+                <div class="stat-label">Total Customers</div>
+                <div class="stat-value">${data.overview.totalCustomers}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Total Business Owners</div>
+                <div class="stat-value">${data.overview.totalOwners}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Total Vehicles</div>
+                <div class="stat-value">${data.overview.totalVehicles}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Referral Points Total</div>
+                <div class="stat-value">${data.overview.totalReferralPoints} pts</div>
+              </div>
+            </div>
+
+            <div class="card-grid">
+              <div class="stat-card">
+                <div class="stat-label">Pending DL approvals</div>
+                <div class="stat-value" style="color: var(--color-primary);">${data.verifications.pendingDl}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Pending ID verifications</div>
+                <div class="stat-value" style="color: var(--color-primary);">${data.verifications.pendingId}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Pending Business KYC</div>
+                <div class="stat-value" style="color: var(--color-primary);">${data.verifications.pendingKyc}</div>
+              </div>
+            </div>
+
+            <h3 style="margin-bottom: 16px;">Booking Status Summary</h3>
+            <div class="card-grid">
+              <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value">${data.bookings.pending}</div></div>
+              <div class="stat-card"><div class="stat-label">Confirmed</div><div class="stat-value">${data.bookings.confirmed}</div></div>
+              <div class="stat-card"><div class="stat-label">Running</div><div class="stat-value">${data.bookings.running}</div></div>
+              <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value">${data.bookings.completed}</div></div>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'customers') {
+          const usersRes = await fetchAdmin('/users');
+          const users = usersRes.data;
+          let rowsHtml = '';
+          users.forEach(user => {
+            rowsHtml += `
+              <tr>
+                <td>${user.name}</td>
+                <td>${user.mobile}</td>
+                <td>${user.role}</td>
+                <td><span class="status-badge status-${user.status === 'active' ? 'active' : 'blocked'}">${user.status}</span></td>
+                <td>${user.referralPointsWallet?.availablePoints || 0} pts</td>
+                <td>${user.referralLevel || 'Bronze'}</td>
+                <td>
+                  <button class="action-btn" onclick="showWalletOverrideModal('${user._id}')">Wallet Actions</button>
+                  <button class="action-btn" onclick="toggleUserStatus('${user._id}', '${user.status}')">${user.status === 'active' ? 'Block' : 'Unblock'}</button>
+                </td>
+              </tr>
+            `;
+          });
+          container.innerHTML = `
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Wallet Balance</th>
+                    <th>Referral Level</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml || '<tr><td colspan="7">No users registered yet.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'vehicles') {
+          const vehiclesRes = await fetchAdmin('/admin/vehicles');
+          const vehicles = vehiclesRes.data;
+          let rowsHtml = '';
+          vehicles.forEach(vehicle => {
+            rowsHtml += `
+              <tr>
+                <td>${vehicle.brand} ${vehicle.model}</td>
+                <td>${vehicle.registrationNumber}</td>
+                <td>${vehicle.fuelType} / ${vehicle.transmission}</td>
+                <td><span class="status-badge status-${vehicle.status === 'active' || vehicle.status === 'approved' ? 'active' : 'pending'}">${vehicle.status}</span></td>
+                <td>Health: ${vehicle.healthScore}/100</td>
+                <td>
+                  <button class="action-btn" onclick="toggleVehicleApproval('${vehicle._id}', 'approved')">Approve</button>
+                  <button class="action-btn" onclick="toggleVehicleApproval('${vehicle._id}', 'rejected')">Reject</button>
+                </td>
+              </tr>
+            `;
+          });
+          container.innerHTML = `
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Car</th>
+                    <th>Number Plate</th>
+                    <th>Specs</th>
+                    <th>Status</th>
+                    <th>Performance</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml || '<tr><td colspan="6">No vehicles added yet.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'bookings') {
+          const bookingsRes = await fetchAdmin('/admin/bookings');
+          const bookings = bookingsRes.data;
+          let rowsHtml = '';
+          bookings.forEach(bk => {
+            rowsHtml += `
+              <tr>
+                <td>${bk.bookingNumber}</td>
+                <td>${bk.moduleType.toUpperCase()}</td>
+                <td>${bk.customerId?.name || 'Customer'}</td>
+                <td>${bk.ownerId?.name || 'Owner'}</td>
+                <td><span class="status-badge status-${bk.status === 'completed' ? 'active' : (bk.status === 'pending' ? 'pending' : 'verified')}">${bk.status}</span></td>
+                <td>₹${bk.pricing?.finalAmount || 0}</td>
+                <td>
+                  <button class="action-btn" onclick="showBookingOverrideModal('${bk._id}')">Override Status</button>
+                </td>
+              </tr>
+            `;
+          });
+          container.innerHTML = `
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Booking Number</th>
+                    <th>Module</th>
+                    <th>Customer</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml || '<tr><td colspan="7">No bookings on platform yet.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'verification') {
+          const usersRes = await fetchAdmin('/users');
+          const users = usersRes.data.filter(u => u.documents?.drivingLicense?.status === 'pending' || u.documents?.identityProof?.status === 'pending');
+          
+          let rowsHtml = '';
+          users.forEach(user => {
+            if (user.documents.drivingLicense.status === 'pending') {
+              rowsHtml += `
+                <tr>
+                  <td>${user.name}</td>
+                  <td>Driving License</td>
+                  <td>No: ${user.documents.drivingLicense.dlNumber}</td>
+                  <td>Exp: ${new Date(user.documents.drivingLicense.expiryDate).toLocaleDateString()}</td>
+                  <td>
+                    <button class="action-btn" onclick="verifyDoc('${user._id}', 'drivingLicense', 'approve')">Approve</button>
+                    <button class="action-btn" onclick="showRejectDocModal('${user._id}', 'drivingLicense')">Reject</button>
+                  </td>
+                </tr>
+              `;
+            }
+            if (user.documents.identityProof.status === 'pending') {
+              rowsHtml += `
+                <tr>
+                  <td>${user.name}</td>
+                  <td>Identity Proof (${user.documents.identityProof.idType})</td>
+                  <td>No: ${user.documents.identityProof.idNumber}</td>
+                  <td>-</td>
+                  <td>
+                    <button class="action-btn" onclick="verifyDoc('${user._id}', 'identityProof', 'approve')">Approve</button>
+                    <button class="action-btn" onclick="showRejectDocModal('${user._id}', 'identityProof')">Reject</button>
+                  </td>
+                </tr>
+              `;
+            }
+          });
+
+          container.innerHTML = `
+            <h3 style="margin-bottom: 16px;">Document Verification Queue</h3>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Doc Type</th>
+                    <th>Number</th>
+                    <th>Expiry</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml || '<tr><td colspan="5">Queue empty. No documents pending verification.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'campaigns') {
+          const [plansRes, couponsRes, popupsRes] = await Promise.all([
+            fetchAdmin('/admin-dashboard/plans'),
+            fetchAdmin('/admin-dashboard/coupons'),
+            fetchAdmin('/admin-dashboard/popups')
+          ]);
+
+          let plansHtml = '';
+          plansRes.data.forEach(p => {
+            plansHtml += `<li><strong>${p.planName}</strong> (${p.module.toUpperCase()}) - ${p.referralRequired} referrals / ₹${p.price}</li>`;
+          });
+
+          let couponsHtml = '';
+          couponsRes.data.forEach(c => {
+            couponsHtml += `<li><strong>${c.code}</strong> - Type: ${c.couponType}, Value: ${c.value} (${c.discountType})</li>`;
+          });
+
+          let popupsHtml = '';
+          popupsRes.data.forEach(p => {
+            popupsHtml += `<li><strong>${p.title}</strong> - CTA: ${p.ctaButtonText}</li>`;
+          });
+
+          container.innerHTML = `
+            <div class="form-row">
+              <div style="flex: 1; background: var(--color-panel); border: 1px solid var(--color-line); padding: 24px; border-radius: 8px;">
+                <h3>Active Subscription Plans</h3>
+                <ul style="margin: 16px 0; padding-left: 20px;">${plansHtml || '<li>No plans created yet.</li>'}</ul>
+                <button class="btn" onclick="showCreatePlanModal()">Create New Plan</button>
+              </div>
+
+              <div style="flex: 1; background: var(--color-panel); border: 1px solid var(--color-line); padding: 24px; border-radius: 8px;">
+                <h3>Marketing Promo Coupons</h3>
+                <ul style="margin: 16px 0; padding-left: 20px;">${couponsHtml || '<li>No coupons generated yet.</li>'}</ul>
+                <button class="btn" onclick="showCreateCouponModal()">Generate Coupon</button>
+              </div>
+            </div>
+
+            <div style="background: var(--color-panel); border: 1px solid var(--color-line); padding: 24px; border-radius: 8px;">
+              <h3>Popup Campaigns Manager</h3>
+              <ul style="margin: 16px 0; padding-left: 20px;">${popupsHtml || '<li>No popups scheduled.</li>'}</ul>
+              <button class="btn" onclick="showCreatePopupModal()">Create Interstitial Campaign</button>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'recommendations') {
+          const recsRes = await fetchAdmin('/admin-dashboard/recommendations');
+          const recs = recsRes.data;
+
+          let cardsHtml = '';
+          recs.forEach(rec => {
+            let actionsHtml = '';
+            rec.buttons.forEach(btn => {
+              actionsHtml += `<button class="rec-btn" onclick="runRecAction('${rec.id}', '${rec.targetId}', '${rec.type}', '${btn}')">${btn}</button>`;
+            });
+
+            cardsHtml += `
+              <div class="rec-card" id="${rec.id}">
+                <div class="rec-card-title">${rec.type.toUpperCase()}: ${rec.title}</div>
+                <div class="rec-card-desc">${rec.message}</div>
+                <div class="rec-actions">
+                  ${actionsHtml}
+                  <button class="rec-btn" style="background-color: var(--color-secondary);" onclick="dismissRec('${rec.id}')">Ignore</button>
+                </div>
+              </div>
+            `;
+          });
+
+          container.innerHTML = `
+            <div style="margin-bottom: 24px; font-size: 15px; color: var(--color-gray);">
+              System logs analysis yielding rule-based business optimization suggestions for vehicle idle counters, seat occupation drops, and customer retention.
+            </div>
+            ${cardsHtml || '<h3>🎉 No active recommendations. All metrics are looking great!</h3>'}
+          `;
+        }
+
+        else if (activeTab === 'overrides') {
+          container.innerHTML = `
+            <div style="background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 8px; padding: 32px;">
+              <h3 style="margin-bottom: 20px; text-transform: uppercase;">Manual System Overrides</h3>
+              <p style="color: var(--color-gray); margin-bottom: 24px;">Admins can override booking states or restore deleted database elements. Actions are fully recorded in the Audit trail with a mandatory reason.</p>
+              
+              <div class="form-group">
+                <label>Action Context</label>
+                <select class="form-input" id="override-action-type">
+                  <option value="booking">Force Actions Booking</option>
+                  <option value="wallet">Modify Wallet Balance</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Target Database ID</label>
+                <input type="text" class="form-input" id="override-target-id" placeholder="Enter target Mongoose ID">
+              </div>
+
+              <div class="form-group">
+                <label>Reason / Audit Context (Mandatory)</label>
+                <input type="text" class="form-input" id="override-reason" placeholder="Enter override reason for compliance audits">
+              </div>
+
+              <button class="btn" onclick="submitOverrideForm()">Run Manual Override</button>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'health') {
+          // Dynamic settings + OTP Bypass
+          const healthRes = await fetchAdmin('/admin/rules'); // query rules & setting
+          container.innerHTML = `
+            <div class="card-grid">
+              <div class="stat-card" style="border-left-color: #4CAF50;">
+                <div class="stat-label">API Status</div>
+                <div class="stat-value" style="color: #4CAF50;">HEALTHY</div>
+              </div>
+              <div class="stat-card" style="border-left-color: #4CAF50;">
+                <div class="stat-label">Database Connection</div>
+                <div class="stat-value" style="color: #4CAF50;">CONNECTED</div>
+              </div>
+            </div>
+
+            <div style="background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 8px; padding: 24px;">
+              <h3>Developer Dynamic Configuration</h3>
+              <div class="form-group" style="margin-top: 20px;">
+                <label>OTP Bypass state (for simulator testing and fast validation)</label>
+                <select class="form-input" id="otp-bypass-toggle" onchange="toggleOtpBypass(this.value)">
+                  <option value="false">Disabled (OTP Verification Active)</option>
+                  <option value="true">Enabled (OTP Verification Bypassed)</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }
+
+        else if (activeTab === 'audits') {
+          const auditsRes = await fetchAdmin('/admin-dashboard/audit-logs');
+          const logs = auditsRes.data;
+          let rowsHtml = '';
+          logs.forEach(log => {
+            rowsHtml += `
+              <tr>
+                <td>${new Date(log.createdAt).toLocaleString()}</td>
+                <td>${log.adminId?.name || 'Admin'}</td>
+                <td>${log.action.toUpperCase()}</td>
+                <td>${log.targetType}</td>
+                <td>${log.reason}</td>
+                <td>${log.ip}</td>
+              </tr>
+            `;
+          });
+
+          container.innerHTML = `
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Admin</th>
+                    <th>Action</th>
+                    <th>Target Type</th>
+                    <th>Override Details / Reason</th>
+                    <th>IP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml || '<tr><td colspan="6">No admin override audits logged.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      } catch (err) {
+        container.innerHTML = `<h2 style="color: var(--color-primary)">Error: ${err.message}</h2>`;
+      }
+    }
+
+    // Toggle Customer block status
+    async function toggleUserStatus(userId, currentStatus) {
+      const nextStatus = currentStatus === 'active' ? 'blocked' : 'active';
+      try {
+        await fetchAdmin(`/admin/users/${userId}/${nextStatus}`, { method: 'PATCH' });
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Toggle Vehicle Approve status
+    async function toggleVehicleApproval(vehicleId, status) {
+      try {
+        await fetchAdmin(`/vehicles/${vehicleId}/approval/${status}`, { method: 'PATCH' });
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Document Approve/Reject
+    async function verifyDoc(userId, docType, action, reason = '') {
+      try {
+        await fetchAdmin('/admin-dashboard/verify-document', {
+          method: 'POST',
+          body: JSON.stringify({ userId, docType, action, rejectReason: reason })
+        });
+        closeModal();
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function showRejectDocModal(userId, docType) {
+      const html = `
+        <div class="form-group">
+          <label>Reason for Rejection</label>
+          <input type="text" class="form-input" id="reject-reason" placeholder="e.g. Expired document, blurry photo">
+        </div>
+        <button class="btn" onclick="verifyDoc('${userId}', '${docType}', 'reject', document.getElementById('reject-reason').value)">Submit Rejection</button>
+      `;
+      openModal('Reject Document Verification', html);
+    }
+
+    // Wallet overrides Modal
+    function showWalletOverrideModal(userId) {
+      const html = `
+        <div class="form-group">
+          <label>Action</label>
+          <select class="form-input" id="wallet-override-action">
+            <option value="add">Add Referral Points</option>
+            <option value="remove">Remove Referral Points</option>
+            <option value="reset_reputation">Reset Reputation Score</option>
+          </select>
+        </div>
+        <div class="form-group" id="wallet-override-amount-group">
+          <label>Referral Points Count</label>
+          <input type="number" class="form-input" id="wallet-override-amount" value="50">
+        </div>
+        <div class="form-group">
+          <label>Override Reason (Mandatory)</label>
+          <input type="text" class="form-input" id="wallet-override-reason" placeholder="Audit reasoning...">
+        </div>
+        <button class="btn" onclick="submitWalletOverride('${userId}')">Execute Action</button>
+      `;
+      openModal('Override User Wallet & Reputation', html);
+    }
+
+    async function submitWalletOverride(userId) {
+      const actionType = document.getElementById('wallet-override-action').value;
+      const points = document.getElementById('wallet-override-amount').value;
+      const reason = document.getElementById('wallet-override-reason').value;
+
+      try {
+        await fetchAdmin('/admin-dashboard/override/wallet', {
+          method: 'POST',
+          body: JSON.stringify({ userId, actionType, points, reason })
+        });
+        closeModal();
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Booking overrides Modal
+    function showBookingOverrideModal(bookingId) {
+      const html = `
+        <div class="form-group">
+          <label>Forced Status</label>
+          <select class="form-input" id="bk-override-status">
+            <option value="confirmed">Confirm booking</option>
+            <option value="running">Start journey</option>
+            <option value="completed">Complete booking</option>
+            <option value="cancelled">Cancel booking</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Compliance Reason (Mandatory)</label>
+          <input type="text" class="form-input" id="bk-override-reason" placeholder="Audit reasons...">
+        </div>
+        <button class="btn" onclick="submitBookingOverride('${bookingId}')">Override Status</button>
+      `;
+      openModal('Force Booking Override', html);
+    }
+
+    async function submitBookingOverride(bookingId) {
+      const newStatus = document.getElementById('bk-override-status').value;
+      const reason = document.getElementById('bk-override-reason').value;
+
+      try {
+        await fetchAdmin('/admin-dashboard/override/booking', {
+          method: 'POST',
+          body: JSON.stringify({ bookingId, newStatus, reason })
+        });
+        closeModal();
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Recommendation engine execution
+    async function runRecAction(recId, targetId, type, action) {
+      try {
+        await fetchAdmin('/admin-dashboard/recommendations/action', {
+          method: 'POST',
+          body: JSON.stringify({ targetId, type, action })
+        });
+        dismissRec(recId);
+        alert(`Action '${action}' executed successfully.`);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function dismissRec(recId) {
+      const el = document.getElementById(recId);
+      if (el) el.remove();
+    }
+
+    // Create plan Modal
+    function showCreatePlanModal() {
+      const html = `
+        <div class="form-group">
+          <label>Plan Name</label>
+          <input type="text" class="form-input" id="plan-name" placeholder="e.g. Basic, Enterprise">
+        </div>
+        <div class="form-group">
+          <label>Module Type</label>
+          <select class="form-input" id="plan-module">
+            <option value="self_drive">Self Drive</option>
+            <option value="ride_share">Ride Share</option>
+            <option value="cab">Cab Booking</option>
+            <option value="transport">Transport</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vehicle Limit</label>
+            <input type="number" class="form-input" id="plan-vehicle-limit" value="10">
+          </div>
+          <div class="form-group">
+            <label>Booking Limit</label>
+            <input type="number" class="form-input" id="plan-booking-limit" value="100">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Referrals Required</label>
+            <input type="number" class="form-input" id="plan-referral" value="100">
+          </div>
+          <div class="form-group">
+            <label>Price (INR)</label>
+            <input type="number" class="form-input" id="plan-price" value="999">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Activation Mode</label>
+          <select class="form-input" id="plan-mode">
+            <option value="referral">Referral Only</option>
+            <option value="payment">Payment Only</option>
+            <option value="mixed">Mixed (Referral + Payment)</option>
+          </select>
+        </div>
+        <button class="btn" onclick="submitCreatePlan()">Create Plan</button>
+      `;
+      openModal('Create Subscription Plan', html);
+    }
+
+    async function submitCreatePlan() {
+      const body = {
+        planName: document.getElementById('plan-name').value,
+        module: document.getElementById('plan-module').value,
+        vehicleLimit: Number(document.getElementById('plan-vehicle-limit').value),
+        bookingLimit: Number(document.getElementById('plan-booking-limit').value),
+        referralRequired: Number(document.getElementById('plan-referral').value),
+        price: Number(document.getElementById('plan-price').value),
+        activationMode: document.getElementById('plan-mode').value
+      };
+      try {
+        await fetchAdmin('/admin-dashboard/plans', { method: 'POST', body: JSON.stringify(body) });
+        closeModal();
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Create coupon Modal
+    function showCreateCouponModal() {
+      const html = `
+        <div class="form-group">
+          <label>Coupon Code</label>
+          <input type="text" class="form-input" id="coupon-code" placeholder="e.g. SAVE20, FESTIVAL50">
+        </div>
+        <div class="form-group">
+          <label>Coupon Type</label>
+          <select class="form-input" id="coupon-type">
+            <option value="festival_campaign">Festival Campaign</option>
+            <option value="referral">Referral Code</option>
+            <option value="bonus_points">Bonus Points</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Discount Type</label>
+            <select class="form-input" id="coupon-discount-type">
+              <option value="percentage">Percentage (%)</option>
+              <option value="fixed_amount">Fixed Amount (INR)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Value</label>
+            <input type="number" class="form-input" id="coupon-value" value="20">
+          </div>
+        </div>
+        <button class="btn" onclick="submitCreateCoupon()">Generate Coupon</button>
+      `;
+      openModal('Generate Campaign Coupon', html);
+    }
+
+    async function submitCreateCoupon() {
+      const body = {
+        code: document.getElementById('coupon-code').value,
+        couponType: document.getElementById('coupon-type').value,
+        discountType: document.getElementById('coupon-discount-type').value,
+        value: Number(document.getElementById('coupon-value').value)
+      };
+      try {
+        await fetchAdmin('/admin-dashboard/coupons', { method: 'POST', body: JSON.stringify(body) });
+        closeModal();
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Create Popup Modal
+    function showCreatePopupModal() {
+      const html = `
+        <div class="form-group">
+          <label>Popup Title</label>
+          <input type="text" class="form-input" id="popup-title" placeholder="e.g. Big Summer Sale!">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" class="form-input" id="popup-desc" placeholder="Get 50% discount on self drive today.">
+        </div>
+        <div class="form-group">
+          <label>CTA Button Text</label>
+          <input type="text" class="form-input" id="popup-cta" value="Book Now">
+        </div>
+        <button class="btn" onclick="submitCreatePopup()">Publish Campaign</button>
+      `;
+      openModal('Create Interstitial Popup', html);
+    }
+
+    async function submitCreatePopup() {
+      const body = {
+        title: document.getElementById('popup-title').value,
+        description: document.getElementById('popup-desc').value,
+        ctaButtonText: document.getElementById('popup-cta').value,
+        isActive: true
+      };
+      try {
+        await fetchAdmin('/admin-dashboard/popups', { method: 'POST', body: JSON.stringify(body) });
+        closeModal();
+        loadTabContent();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Toggle OTP bypass settings
+    async function toggleOtpBypass(value) {
+      try {
+        await fetchAdmin('/admin-dashboard/toggle-setting', {
+          method: 'POST',
+          body: JSON.stringify({ key: 'otp_bypass', value: value === 'true' })
+        });
+        alert('OTP bypass state updated.');
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+  </script>
+</body>
+</html>

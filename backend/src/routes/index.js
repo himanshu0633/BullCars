@@ -1,0 +1,33 @@
+const router = require('express').Router();
+
+router.use('/auth', require('./auth.routes'));
+router.use('/users', require('./user.routes'));
+router.use('/features', require('./feature.routes'));
+router.use('/ride-shares', require('./ride-share.routes'));
+router.use('/transport-requests', require('./transport-request.routes'));
+router.use('/sale-listings', require('./sale-listing.routes'));
+router.use('/partners', require('./partner.routes'));
+router.use('/businesses', require('./business.routes'));
+router.use('/vehicles', require('./vehicle.routes'));
+router.use('/bookings', require('./booking.routes'));
+router.use('/referrals', require('./referral.routes'));
+router.use('/rules', require('./rule.routes'));
+router.use('/reviews', require('./review.routes'));
+router.use('/search', require('./search.routes'));
+router.use('/admin', require('./admin.routes'));
+router.use('/admin-dashboard', require('./admin-dashboard.routes'));
+router.use('/journeys', require('./journey.routes'));
+router.use('/journey', require('./journey.routes'));
+router.use('/inspections', require('./inspection.routes'));
+router.use('/inspection', require('./inspection.routes'));
+router.use('/damages', require('./damage.routes'));
+router.use('/agreements', require('./agreement.routes'));
+router.use('/wallets', require('./wallet.routes'));
+router.use('/payments', require('./payment.routes'));
+router.use('/settlements', require('./settlement.routes'));
+router.use('/refunds', require('./refund.routes'));
+router.use('/trust-scores', require('./trust-score.routes'));
+router.use('/crm', require('./crm.routes'));
+router.use('/disputes', require('./dispute.routes'));
+
+module.exports = router;

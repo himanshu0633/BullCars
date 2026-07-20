@@ -1,0 +1,25 @@
+# ninja log v5
+34	3645	1783077611079746429	CMakeFiles/appmodules.dir/OnLoad.cpp.o	87821534bb7596af
+36	3397	1783077610826383272	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/ComponentDescriptors.cpp.o	609b6a8bfe88d440
+51	3438	1783077610869320198	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/rnasyncstorage-generated.cpp.o	c9754b10c3a6bdb3
+43	3221	1783077610660180765	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/ShadowNodes.cpp.o	b204fd2dbfa8abd0
+33	3279	1783077610717313929	CMakeFiles/appmodules.dir/Users/himanshu/Desktop/bull_cars/mobile/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	e4e41b16284cf030
+37	2887	1783077610331856937	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/EventEmitters.cpp.o	3fabfe5ccc118a1d
+48	3325	1783077610750931057	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/rnasyncstorageJSI-generated.cpp.o	f772f80fbf3a5ac4
+39	2568	1783077610005730413	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/States.cpp.o	821bea4e8034b059
+3645	3969	1783077611409528473	/Users/himanshu/Desktop/bull cars/mobile/android/app/build/intermediates/cxx/Debug/6r6531m3/obj/arm64-v8a/libappmodules.so	a9cb89b3c15e5601
+1	11	0	/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/arm64-v8a/CMakeFiles/cmake.verify_globs	4381fd76fc5de5cb
+41	3376	1783077610813669458	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/Props.cpp.o	631127ac9bd5ce82
+0	11	0	clean	95856f0cd3709f76
+105	183	1783080039343173903	build.ninja	cd497ec4178296cc
+0	24	0	/Users/himanshu/Desktop/bull cars/mobile/android/app/.cxx/Debug/6r6531m3/arm64-v8a/CMakeFiles/cmake.verify_globs	4381fd76fc5de5cb
+43	2643	1783080042077511837	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/States.cpp.o	821bea4e8034b059
+36	2697	1783080042138796489	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/EventEmitters.cpp.o	3fabfe5ccc118a1d
+44	3033	1783080042470982640	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/rnasyncstorageJSI-generated.cpp.o	f772f80fbf3a5ac4
+39	3245	1783080042685369026	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/ShadowNodes.cpp.o	b204fd2dbfa8abd0
+34	3399	1783080042837749135	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/Props.cpp.o	631127ac9bd5ce82
+30	3423	1783080042862743195	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/ComponentDescriptors.cpp.o	609b6a8bfe88d440
+46	3577	1783080043010778559	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/rnasyncstorage-generated.cpp.o	c9754b10c3a6bdb3
+28	3699	1783080043138837607	CMakeFiles/appmodules.dir/Users/himanshu/Desktop/bull_cars/mobile/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	e4e41b16284cf030
+30	3759	1783080043197028137	CMakeFiles/appmodules.dir/OnLoad.cpp.o	87821534bb7596af
+3759	4059	1783080043497361151	/Users/himanshu/Desktop/bull cars/mobile/android/app/build/intermediates/cxx/Debug/6r6531m3/obj/arm64-v8a/libappmodules.so	a9cb89b3c15e5601
